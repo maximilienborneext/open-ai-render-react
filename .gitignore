@@ -30,3 +30,7 @@ dist-ssr
 
 # Testing
 coverage
+
+# Build outputs
+public/widget.html
+public/widget-simple.html

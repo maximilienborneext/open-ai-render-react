@@ -1,6 +1,10 @@
-# Application React avec OpenAI API
+# Application React avec OpenAI API + ChatGPT Widget
 
-Application React moderne intégrant l'API OpenAI pour créer une interface de chat interactive. Construite avec Vite, TypeScript et une suite de tests complète.
+Application React moderne **hybride** qui fonctionne en deux modes :
+- 🌐 **Mode Standalone** : Application web classique avec API OpenAI directe
+- 🤖 **Mode ChatGPT Widget** : Widget intégré dans ChatGPT via MCP (Model Context Protocol)
+
+Construite avec Vite, TypeScript, et une suite de tests complète.
 
 ## 🚀 Démarrage rapide
 
@@ -18,13 +22,37 @@ npm run dev
 
 Ouvrez [http://localhost:5173](http://localhost:5173) dans votre navigateur.
 
+### 🤖 Mode ChatGPT Widget (avec MCP)
+
+Pour utiliser l'app comme widget intégré dans ChatGPT :
+
+```bash
+# 1. Builder le widget
+npm run build
+
+# 2. Installer et démarrer le serveur MCP
+npm run mcp:install
+npm run mcp:start
+
+# 3. Exposer sur internet (ngrok pour dev)
+ngrok http 8787
+
+# 4. Configurer dans ChatGPT
+# Settings → Connectors → Create → URL: https://your-ngrok-url.app/mcp
+```
+
+📖 **Guide complet** : Voir [MCP_GUIDE.md](MCP_GUIDE.md)
+
 ## ✨ Fonctionnalités
 
+- **Mode hybride** : Standalone OU ChatGPT Widget
 - Interface de chat moderne et responsive
 - Intégration complète avec l'API OpenAI
+- **Serveur MCP** avec 3 outils pour ChatGPT
 - Support des conversations contextuelles
+- **Hooks window.openai** pour intégration ChatGPT
 - Gestion d'erreurs robuste
-- Tests unitaires complets (20 tests)
+- Tests unitaires complets (18 tests)
 - Configuration TypeScript stricte
 - Design moderne avec animations CSS
 
@@ -67,36 +95,61 @@ npm run dev
 
 ## 📜 Scripts disponibles
 
+### Application Web
+
 | Commande | Description |
 |----------|-------------|
 | `npm run dev` | Lance le serveur de développement |
-| `npm run build` | Compile l'application pour la production |
+| `npm run build` | Compile l'application pour la production + widget |
 | `npm run preview` | Prévisualise le build de production |
 | `npm test` | Lance les tests en mode watch |
 | `npm run test:ui` | Lance les tests avec interface UI |
 | `npm run test:coverage` | Génère le rapport de couverture |
 | `npm run lint` | Vérifie le code avec ESLint |
 
+### Serveur MCP (ChatGPT Widget)
+
+| Commande | Description |
+|----------|-------------|
+| `npm run mcp:install` | Installe les dépendances du serveur MCP |
+| `npm run mcp:start` | Démarre le serveur MCP |
+| `npm run mcp:dev` | Serveur MCP en mode développement (auto-reload) |
+| `npm run mcp:inspector` | Ouvre l'inspecteur MCP pour tester les outils |
+
 ## 🏗️ Structure du projet
 
 ```
-src/
-├── components/          # Composants React
-│   ├── ChatContainer.tsx    # Container principal du chat
-│   ├── ChatMessage.tsx      # Affichage d'un message
-│   ├── ChatInput.tsx        # Input pour envoyer des messages
-│   └── __tests__/           # Tests des composants
-├── hooks/              # Hooks React personnalisés
-│   ├── useOpenAI.ts         # Hook pour gérer l'API OpenAI
-│   └── __tests__/           # Tests des hooks
-├── services/           # Services et logique métier
-│   ├── openai.service.ts    # Service OpenAI
-│   └── __tests__/           # Tests des services
-├── test/               # Configuration des tests
-│   └── setup.ts             # Setup Vitest
-├── App.tsx             # Composant principal
-├── main.tsx            # Point d'entrée
-└── index.css           # Styles globaux
+openai-sdkrender/
+├── src/                        # Application React (Widget)
+│   ├── components/             # Composants React
+│   │   ├── ChatContainer.tsx   # Container principal (mode hybride)
+│   │   ├── ChatMessage.tsx     # Affichage d'un message
+│   │   ├── ChatInput.tsx       # Input pour envoyer des messages
+│   │   └── __tests__/          # Tests des composants
+│   ├── hooks/                  # Hooks React personnalisés
+│   │   ├── useOpenAI.ts        # Hook original (standalone)
+│   │   ├── useOpenAIWidget.ts  # Hook hybride (standalone + widget) ⭐
+│   │   ├── useOpenAiGlobal.ts  # Hook window.openai ⭐
+│   │   ├── useOpenAiTools.ts   # Hook outils MCP ⭐
+│   │   └── __tests__/          # Tests des hooks
+│   ├── services/               # Services et logique métier
+│   │   ├── openai.service.ts   # Service OpenAI
+│   │   └── __tests__/          # Tests des services
+│   ├── types/                  # Types TypeScript ⭐
+│   │   └── openai-globals.d.ts # Types window.openai ⭐
+│   ├── test/                   # Configuration des tests
+│   ├── App.tsx                 # Composant principal
+│   └── main.tsx                # Point d'entrée
+├── server/                     # Serveur MCP ⭐
+│   ├── server.js               # Serveur HTTP + MCP ⭐
+│   └── package.json            # Dépendances serveur ⭐
+├── public/                     # Fichiers publics ⭐
+│   └── widget.html             # Widget compilé (généré par build) ⭐
+├── README.md                   # Documentation principale
+├── MCP_GUIDE.md                # Guide complet MCP ⭐
+└── MCP_INTEGRATION_SUMMARY.md  # Résumé intégration MCP ⭐
+
+⭐ = Nouveaux fichiers pour l'intégration MCP
 ```
 
 ## 🧪 Tests

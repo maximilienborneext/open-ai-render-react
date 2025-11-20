@@ -23,6 +23,19 @@
   font-size: 1.5rem;
 }
 
+.widget-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
 .clear-button {
   padding: 0.5rem 1rem;
   background-color: rgba(255, 255, 255, 0.2);

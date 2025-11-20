@@ -1,0 +1,19 @@
+{
+  "name": "openai-chat-widget-server",
+  "version": "1.0.0",
+  "description": "MCP Server for OpenAI Chat Widget",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.2",
+    "zod": "^3.25.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
